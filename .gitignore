@@ -1,0 +1,6 @@
+desktop.ini
+*.tmp
+.~lock*
+Thumbs.db
+*.gdoc
+*.gsheet

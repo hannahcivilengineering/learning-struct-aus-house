@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0001 — Bộ xương nhà gỗ Úc: tên cấu kiện & load path</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/widgets.js"></script>
+</head>
+<body>
+<main>
+<header class="lesson">
+  <div class="kicker">Bài 0001 · Timber framing · AS 1684</div>
+  <h1>Bộ xương nhà gỗ Úc: gọi đúng tên cấu kiện &amp; lần theo load path</h1>
+  <p class="subtitle">Khi engineer ISD ghi “L1 – 2/140x45 MGP10 LINTEL” lên markup, bạn phải biết ngay nó nằm ở đâu và đỡ cái gì.</p>
+  <div class="meta">⏱ ~30 phút · Mục tiêu: gọi tên 9 cấu kiện của một wall frame và xếp đúng load path từ mái xuống móng.</div>
+</header>
+
+<div class="callout win"><b>Kết quả của bài</b><br>
+Cuối bài, nhìn hình wall frame bạn gọi đúng 9/9 cấu kiện, và xếp đúng 10 bước load path. Đó là “từ vựng” để đọc mọi framing plan ở bài sau.</div>
+
+<h2>1. Nhà Úc dựng theo kiểu “platform framing”</h2>
+<p>Khoảng 70–80% nhà ở riêng lẻ tại Úc là <b>lightweight timber framing</b>: nhiều thanh gỗ nhỏ đặt sát nhau (thường 450–600 mm) đóng thành khung.<a class="cite" href="https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide">[1]</a> Nhà dựng theo từng tầng: làm <b>sàn</b> trước, dựng <b>wall frames</b> lên sàn, rồi đặt <b>mái</b> (truss hoặc rafter) lên tường.<a class="cite" href="https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide">[1]</a></p>
+<p>Tiêu chuẩn chi phối toàn bộ: <span class="term">AS 1684</span> (Residential timber-framed construction). Ở VIC (non-cyclonic) bạn dùng <span class="term">AS 1684.2</span>. Nếu làm đúng AS 1684, NCC coi là <i>Deemed-to-Satisfy</i>.<a class="cite" href="https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide">[1]</a></p>
+
+<h3>Hai kiểu sàn bạn sẽ gặp</h3>
+<table>
+<tr><th>Kiểu sàn</th><th>Wall frame đứng trên</th><th>Gặp ở job nào</th></tr>
+<tr><td><b>Slab-on-ground</b></td><td>Bottom plate bắt thẳng vào slab bê tông (anchor bolts)</td><td>Hầu hết 2U/townhouse đất bằng ở Melbourne — bạn đã thấy FFL slab trong job civil</td></tr>
+<tr><td><b>Raised timber floor</b></td><td>Stump → bearer → floor joist → sàn → bottom plate</td><td>Đất dốc, nhà cũ, phần extension, tầng 1 (first floor) của nhà 2 tầng</td></tr>
+</table>
+<p class="meta">Nguồn: WoodSolutions — Slab-on-Ground vs Raised Floor.<a class="cite" href="https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide">[1]</a></p>
+
+<h2>2. Chín cấu kiện của một wall frame</h2>
+<figure>
+<svg viewBox="0 0 800 430" role="img" aria-label="Wall frame elevation with 9 numbered members">
+  <defs>
+    <style>
+      .tm{fill:#e2b77f;stroke:#8a5a2b;stroke-width:1.2}
+      .lt{fill:#c58b4a;stroke:#6e4520;stroke-width:1.2}
+      .op{fill:#eef4f8;stroke:#9fb4c4;stroke-dasharray:4 3}
+      .mk circle{fill:#a3342b} .mk text{fill:#fff;font:700 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+      .ld{stroke:#a3342b;stroke-width:1.2}
+      .lbl{font:11px system-ui,sans-serif;fill:#6b6b66;text-anchor:middle}
+    </style>
+  </defs>
+  <!-- openings -->
+  <rect class="op" x="260" y="150" width="170" height="90"/><text class="lbl" x="300" y="200">WINDOW</text>
+  <rect class="op" x="525" y="150" width="80" height="210"/><text class="lbl" x="565" y="260">DOOR</text>
+  <!-- top plates (double) -->
+  <rect class="tm" x="40" y="40" width="720" height="16"/>
+  <rect class="tm" x="40" y="56" width="720" height="16"/>
+  <!-- bottom plate (cut at door) -->
+  <rect class="tm" x="40" y="360" width="485" height="16"/>
+  <rect class="tm" x="605" y="360" width="155" height="16"/>
+  <!-- full-height studs -->
+  <g class="tm">
+    <rect x="40" y="72" width="10" height="288"/><rect x="100" y="72" width="10" height="288"/>
+    <rect x="160" y="72" width="10" height="288"/><rect x="220" y="72" width="10" height="288"/>
+    <rect x="250" y="72" width="10" height="288"/><rect x="430" y="72" width="10" height="288"/>
+    <rect x="460" y="72" width="10" height="288"/><rect x="515" y="72" width="10" height="288"/>
+    <rect x="605" y="72" width="10" height="288"/><rect x="660" y="72" width="10" height="288"/>
+    <rect x="750" y="72" width="10" height="288"/>
+  </g>
+  <!-- lintels -->
+  <rect class="lt" x="250" y="120" width="190" height="30"/>
+  <rect class="lt" x="515" y="120" width="100" height="30"/>
+  <!-- jack studs above lintels / below sill -->
+  <g class="tm">
+    <rect x="310" y="72" width="10" height="48"/><rect x="370" y="72" width="10" height="48"/>
+    <rect x="560" y="72" width="10" height="48"/>
+    <rect x="310" y="250" width="10" height="110"/><rect x="370" y="250" width="10" height="110"/>
+  </g>
+  <!-- sill trimmer -->
+  <rect class="tm" x="260" y="240" width="170" height="10"/>
+  <!-- noggings (staggered) -->
+  <g class="tm">
+    <rect x="50" y="210" width="50" height="10"/><rect x="110" y="222" width="50" height="10"/>
+    <rect x="170" y="210" width="50" height="10"/><rect x="230" y="222" width="20" height="10"/>
+    <rect x="440" y="210" width="20" height="10"/><rect x="470" y="222" width="45" height="10"/>
+    <rect x="615" y="210" width="45" height="10"/><rect x="670" y="222" width="80" height="10"/>
+  </g>
+  <!-- strap brace -->
+  <line x1="45" y1="358" x2="225" y2="74" stroke="#333" stroke-width="2.2" stroke-dasharray="7 4"/>
+  <!-- markers -->
+  <line class="ld" x1="130" y1="33" x2="130" y2="48"/><g class="mk"><circle cx="130" cy="20" r="13"/><text x="130" y="20">1</text></g>
+  <line class="ld" x1="690" y1="392" x2="690" y2="370"/><g class="mk"><circle cx="690" cy="405" r="13"/><text x="690" y="405">2</text></g>
+  <line class="ld" x1="88" y1="300" x2="100" y2="300"/><g class="mk"><circle cx="75" cy="300" r="13"/><text x="75" y="300">3</text></g>
+  <line class="ld" x1="195" y1="253" x2="195" y2="220"/><g class="mk"><circle cx="195" cy="266" r="13"/><text x="195" y="266">4</text></g>
+  <line class="ld" x1="624" y1="300" x2="615" y2="300"/><g class="mk"><circle cx="637" cy="300" r="13"/><text x="637" y="300">5</text></g>
+  <line class="ld" x1="332" y1="96" x2="320" y2="96"/><g class="mk"><circle cx="345" cy="96" r="13"/><text x="345" y="96">6</text></g>
+  <line class="ld" x1="395" y1="163" x2="395" y2="150"/><g class="mk"><circle cx="395" cy="176" r="13"/><text x="395" y="176">7</text></g>
+  <line class="ld" x1="345" y1="277" x2="345" y2="250"/><g class="mk"><circle cx="345" cy="290" r="13"/><text x="345" y="290">8</text></g>
+  <line class="ld" x1="146" y1="148" x2="178" y2="148"/><g class="mk"><circle cx="133" cy="148" r="13"/><text x="133" y="148">9</text></g>
+</svg>
+<figcaption>Hình 1 — Elevation một wall frame có 1 cửa sổ và 1 cửa đi (vẽ minh hoạ, không theo tỉ lệ). Đối chiếu hình thật có ghi tên tại YourHome.<a class="cite" href="https://www.yourhome.gov.au/materials/lightweight-framing">[2]</a></figcaption>
+</figure>
+
+<table>
+<tr><th>#</th><th>Tên (EN)</th><th>Là gì</th><th>Quy tắc cần nhớ</th></tr>
+<tr><td>1</td><td><b>Top plate</b></td><td>Thanh ngang trên đầu stud; truss/rafter đặt lên đây</td><td>Chạy <b>suốt</b> chiều dài tường, kể cả qua lỗ mở. Thường 90x45, có thể double.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[3]</a><a class="cite" href="https://www.yourhome.gov.au/materials/lightweight-framing">[2]</a></td></tr>
+<tr><td>2</td><td><b>Bottom plate</b></td><td>Thanh ngang dưới chân stud, bắt vào slab/sàn</td><td>Chạy suốt tường <b>trừ tại door opening</b>.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[3]</a></td></tr>
+<tr><td>3</td><td><b>Common stud</b></td><td>Thanh đứng thông thường</td><td>Điển hình 90x35 / 90x45 MGP10–12, @450 hoặc @600 crs.<a class="cite" href="https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide">[1]</a></td></tr>
+<tr><td>4</td><td><b>Nogging</b></td><td>Thanh ngang ngắn giữa các stud, giữ stud thẳng, làm chỗ bắt tấm ốp</td><td>Nếu cần, các hàng cách nhau tối đa <b>1350 mm</b>.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[3]</a></td></tr>
+<tr><td>5</td><td><b>Jamb stud</b></td><td>Stud hai bên lỗ mở, đỡ đầu lintel</td><td>Nhận tải tập trung từ lintel → có thể phải tăng size.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[3]</a></td></tr>
+<tr><td>6</td><td><b>Jack stud</b></td><td>Stud ngắn, giữa lintel và top plate (hoặc dưới sill)</td><td>Bắt buộc có giữa lintel và top plate nếu có khoảng hở.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[3]</a></td></tr>
+<tr><td>7</td><td><b>Lintel</b></td><td>Dầm trên đầu lỗ mở (cửa sổ, cửa đi)</td><td>Đỡ mọi thứ phía trên lỗ mở, đưa tải sang jamb studs. Size tra theo nhịp, tải, wind class.<a class="cite" href="https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide">[1]</a></td></tr>
+<tr><td>8</td><td><b>Sill trimmer</b></td><td>Thanh ngang dưới bậu cửa sổ</td><td>Tạo khung đáy lỗ cửa sổ.<a class="cite" href="https://www.yourhome.gov.au/materials/lightweight-framing">[2]</a></td></tr>
+<tr><td>9</td><td><b>Brace</b></td><td>Thanh/đai chéo (strap brace) hoặc tấm ply chống xô ngang</td><td>Chống gió đẩy ngang — học kỹ ở bài bracing &amp; tie-down.<a class="cite" href="https://www.woodsolutions.com.au/publications/technical-design-guides/building-timber-framed-houses-resist-wind">[4]</a></td></tr>
+</table>
+
+<div class="callout"><b>Đọc kích thước</b><br>
+Trong AS 1684, kích thước ghi <b>depth (chiều đứng, phương chịu tải) trước</b>, breadth sau. “140x45 lintel” = cao 140, dày 45.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_1_2010.pdf">[5]</a> “2/140x45” = 2 thanh ghép.</div>
+
+<h2>3. Load path — giống flow path của nước mưa</h2>
+<p>Bạn đã quen lần dòng nước: roof → gutter → downpipe → pit → pipe → LPOD. Tải trọng cũng có “flow path”: AS 1684 yêu cầu tải mái, trần, tường, sàn phải truyền qua khung <b>xuống móng theo đường trực tiếp nhất</b>.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_1_2010.pdf">[5]</a> Các cấu kiện nằm ngang (lintel, bearer, joist) <b>gom tải về hai đầu</b> — nên chỗ đỡ đầu chúng phải đủ khoẻ.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_1_2010.pdf">[5]</a></p>
+<p>Ví dụ: tải mái đi qua một cửa sổ, nhà sàn gỗ nâng:</p>
+<div class="flow"><span>Roof tiles</span><i>→</i><span>Truss</span><i>→</i><span>Top plate</span><i>→</i><span>Lintel</span><i>→</i><span>Jamb stud</span><i>→</i><span>Bottom plate</span><i>→</i><span>Floor joist</span><i>→</i><span>Bearer</span><i>→</i><span>Stump</span><i>→</i><span>Footing</span></div>
+<p>Với nhà slab-on-ground, đoạn cuối rút gọn thành: bottom plate → <b>slab / footing</b>.</p>
+<p class="meta">Gió thì ngược lại: kéo mái <b>lên</b> (uplift), nên phải có <i>tie-down</i> liên tục từ mái xuống móng (AS 1684.2 cl 9.6.1).<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684_UserGuide_3_0.pdf">[6]</a></p>
+
+<h2>4. Luyện tập (không nhìn lên trên!)</h2>
+<p class="no-print"><i>Cuộn hình 1 sao cho chỉ thấy hình, che bảng tên đi. Khó một chút là đúng — đó là lúc trí nhớ dài hạn hình thành.</i></p>
+
+<div class="widget">
+  <h3>A. Gọi tên cấu kiện trong Hình 1</h3>
+  <div id="drill"></div>
+</div>
+
+<div class="widget">
+  <h3>B. Xếp load path: tải mái qua cửa sổ, nhà sàn gỗ nâng</h3>
+  <div id="order"></div>
+</div>
+
+<div class="widget">
+  <h3>C. Quiz nhanh</h3>
+  <div id="quiz"></div>
+</div>
+
+<div class="widget">
+  <h3>D. Tự nhớ lại (retrieval)</h3>
+  <p>Không nhìn lại bài: viết ra (1) 3 quy tắc về plate/opening, và (2) giải thích vì sao jamb stud có thể phải to hơn common stud.</p>
+  <textarea placeholder="Gõ câu trả lời của bạn ở đây..."></textarea>
+  <details><summary>Xem gợi ý đáp án</summary>
+  <ol>
+    <li>Top plate chạy suốt tường, kể cả qua lỗ mở.</li>
+    <li>Bottom plate chạy suốt tường, trừ tại door opening.</li>
+    <li>Lỗ mở có jamb studs + lintel; có jack studs giữa lintel và top plate.</li>
+  </ol>
+  <p>Jamb stud nhận tải tập trung từ đầu lintel (lintel gom tải của cả đoạn tường phía trên lỗ mở về hai đầu), nên nó gánh nhiều hơn một common stud.</p>
+  </details>
+</div>
+
+<h2>5. Bài tập ngoài đời (5 phút, tuỳ chọn)</h2>
+<p>Mở một bộ bản vẽ struct bất kỳ của ISD/COVEIL mà bạn có trong folder job. Tìm và chụp lại 3 chỗ có chữ <span class="term">LINTEL</span>, <span class="term">TRUSS</span>, và <span class="term">BEARER</span>/<span class="term">JOIST</span> (hoặc <span class="term">SLAB</span>). Gửi cho thầy — bài 0002 sẽ dùng chính bản vẽ đó.</p>
+
+<h2>Nguồn chính nên đọc</h2>
+<p>⭐ <a href="https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide">WoodSolutions — Lightweight Timber Framing Guide</a> (~15 phút). Xem kèm hình có ghi tên tại <a href="https://www.yourhome.gov.au/materials/lightweight-framing">YourHome — Lightweight framing</a>.<br>
+Video đã có trong máy: <a href="file:///E:/1%20-%20GOOGLE%20DRIVE/My%20Drive/03%20-%20LEARNING/07%20-%20STRUCTURAL%20DRAFTING%20-%20NATHAN/Trusses%20and%20Timber%20Framing%20Layouts.mp4">Nathan — Trusses and Timber Framing Layouts.mp4</a> <span class="meta">(chỉ mở được trên máy có Google Drive E:)</span>.</p>
+
+<div class="callout"><b>Hỏi thầy</b><br>
+Chỗ nào chưa rõ — hỏi ngay trong chat (vd: “jack stud khác jamb stud thế nào?”, “ring beam là gì?”). Thầy (agent) sẽ giải thích hoặc làm thêm bài tập.</div>
+
+<h2>Tham khảo</h2>
+<ol style="font-size:.85rem">
+  <li id="r1"><a href="https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide">WoodSolutions — Lightweight Timber Framing Guide</a></li>
+  <li id="r2"><a href="https://www.yourhome.gov.au/materials/lightweight-framing">YourHome — Lightweight framing</a></li>
+  <li id="r3"><a href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">WoodSolutions — AS 1684 Annotated, Section 6 Wall Framing</a></li>
+  <li id="r4"><a href="https://www.woodsolutions.com.au/publications/technical-design-guides/building-timber-framed-houses-resist-wind">WoodSolutions TDG 40 — Building Timber-framed Houses to Resist Wind</a></li>
+  <li id="r5"><a href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_1_2010.pdf">WoodSolutions — AS 1684 Annotated, Section 1 (Load paths)</a></li>
+  <li id="r6"><a href="https://www.woodsolutions.com.au/system/files/AS1684_UserGuide_3_0.pdf">AS 1684 User Guide 3 — Simplified Tie-Downs</a></li>
+</ol>
+
+<footer class="lesson">
+  <nav class="lessons">
+    <a href="../index.html">← Mục lục khoá học</a>
+    <a href="../reference/glossary.html">📖 Glossary — thuật ngữ framing</a>
+    <span>Bài 0002: Đọc wall framing plan &amp; lintel schedule →</span>
+  </nav>
+</footer>
+</main>
+
+<script>
+Teach.labelDrill('#drill', [
+  {n:1, answer:'Top plate'}, {n:2, answer:'Bottom plate'}, {n:3, answer:'Common stud'},
+  {n:4, answer:'Nogging'}, {n:5, answer:'Jamb stud'}, {n:6, answer:'Jack stud'},
+  {n:7, answer:'Lintel'}, {n:8, answer:'Sill trimmer'}, {n:9, answer:'Brace'}
+]);
+Teach.orderDrill('#order', ['Roof tiles','Truss','Top plate','Lintel','Jamb stud','Bottom plate','Floor joist','Bearer','Stump','Footing']);
+Teach.quiz('#quiz', [
+  {q:'Cấu kiện nào chạy suốt chiều dài tường, kể cả trên lỗ cửa sổ và cửa đi?',
+   options:['Bottom plate','Top plate','Sill trimmer','Jamb stud'], answer:1,
+   why:'AS 1684 §6: top plate liên tục cả qua lỗ mở; truss đặt lên nó.'},
+  {q:'Cấu kiện nào bị cắt bỏ tại door opening?',
+   options:['Top plate','Common stud','Jack stud','Bottom plate'], answer:3,
+   why:'Bottom plate chạy suốt tường trừ tại cửa đi — nếu không người ta vấp vào nó.'},
+  {q:'Trên sàn gỗ nâng (raised floor), floor joist tựa trực tiếp lên gì?',
+   options:['The bearer','The stump','The lintel','The nogging'], answer:0,
+   why:'Stump → bearer → joist: bearer nhịp giữa các stump, joist đặt vuông góc lên bearer.'},
+  {q:'“140x45 lintel” — số 140 là kích thước nào?',
+   options:['Chiều dài nhịp (span)','Chiều rộng ngang (breadth)','Chiều cao đứng (depth)','Khoảng cách tâm (spacing)'], answer:2,
+   why:'AS 1684 ghi depth (phương tải trọng đứng) trước.'},
+  {q:'Nhà 2U trên slab-on-ground (rất phổ biến ở VIC): bottom plate cố định vào đâu?',
+   options:['Floor joist','Concrete slab','Timber bearer','Brick stump'], answer:1,
+   why:'Slab-on-ground bỏ hẳn bearer/joist tầng trệt; bottom plate bắt anchor vào slab.'},
+  {q:'Theo AS 1684, các hàng nogging (nếu cần) cách nhau tối đa bao nhiêu?',
+   options:['1350 mm','600 mm','900 mm','450 mm'], answer:0,
+   why:'AS 1684.2 §6: continuous rows of noggings at 1350 mm maximum centres.'}
+]);
+</script>
+</body>
+</html>

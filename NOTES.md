@@ -1,0 +1,25 @@
+# NOTES — Learning STRUCT (Australian residential)
+
+## Learner preferences
+- Learner writes Vietnamese. Teach in Vietnamese; keep engineering terms, AS standard names, AutoCAD/Revit commands in English (e.g. "slab on ground", "AS 2870", "lintel", "bearer & joist").
+- Background: working civil drafter in Victoria (2U/townhouse strip drawings, stormwater, pit schedules, OSD). Already fluent in AutoCAD/Civil 3D. Clients COVEIL, I.STRUCT.D (ISD), AJ BUILDING.
+- Prefers short tables and concrete job examples over theory.
+
+## Local resources already owned
+- `03 - LEARNING\07 - STRUCTURAL DRAFTING - NATHAN\` — video course (~33 mp4): Residential Construction, Footing Design Overview, Footing Layout, Footing Cross Section, Structural Drawings P1–2, Trusses & Timber Framing Layouts, Structural Steel Intro, Concrete Beam Steel Cage, Revit structural.
+
+## Working notes
+- Workspace created 2026-12-12. Mission interview done (goal: take struct drafting jobs from ISD/COVEIL; first topic timber framing; 30 min/session; 2 weeks).
+- Lesson 0001 = member names + load path. Not yet verified learner completed it — ask for drill/quiz scores before writing a learning record.
+
+## Draft 2-week path (adjust from learning records)
+1. 0001 Wall frame members + load path ✅ built
+2. 0002 Reading a wall framing plan + lintel schedule (use a real ISD/COVEIL struct set if learner supplies one)
+3. 0003 Floor framing: bearer/joist layout, spans, FLW
+4. 0004 Roof trusses: truss layout, girder truss, point loads → jamb studs
+5. 0005 Lintels & RLW (roof load width) — reading span tables (read only)
+6. 0006 Bracing & tie-down (wind class N1–N3)
+7. 0007 Slab ↔ frame interface (slab edge, set-downs, anchors) — bridge to civil
+8. 0008 Drafting a framing plan in AutoCAD (layers, tags, notes) from engineer markup
+9. 0009 Typical struct sheet set (S-series: notes, footing, framing, details)
+10. 0010 Mock job: full framing plan from a markup
