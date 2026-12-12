@@ -12,6 +12,11 @@
 - Workspace created 2026-12-12. Mission interview done (goal: take struct drafting jobs from ISD/COVEIL; first topic timber framing; 30 min/session; 2 weeks).
 - Lesson 0001 = member names + load path. Not yet verified learner completed it — ask for drill/quiz scores before writing a learning record.
 
+## Publishing
+- Public repo hannahcivilengineering/learning-struct-aus-house, GitHub Pages from main / root: https://hannahcivilengineering.github.io/learning-struct-aus-house/
+- After each new lesson: add it to the table in index.html (+ README), then `git add -A && git commit && git push` from this folder. gh lives at C:\Users\ADMIN\.local\gh\bin\gh.exe (not on PATH).
+- Repo is public: do not commit client drawings, addresses or job data.
+
 ## Draft 2-week path (adjust from learning records)
 1. 0001 Wall frame members + load path ✅ built
 2. 0002 Reading a wall framing plan + lintel schedule (use a real ISD/COVEIL struct set if learner supplies one)
