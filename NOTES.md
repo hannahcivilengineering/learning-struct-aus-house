@@ -31,3 +31,10 @@
 8. 0008 Drafting a framing plan in AutoCAD (layers, tags, notes) from engineer markup
 9. 0009 Typical struct sheet set (S-series: notes, footing, framing, details)
 10. 0010 Mock job: full framing plan from a markup
+
+## Khung chat "Hỏi thầy" (2026-12-16)
+- `assets/ask-teacher.js`: panel chat bên phải mỗi bài → Hermes API server local `http://127.0.0.1:8642` (CORS cho https://hannahcivilengineering.github.io). Key trong `C:\Users\ADMIN\hoi-thay-key.txt`, dán 1 lần, lưu localStorage. Chỉ chạy trên máy Na.
+- Kênh api_server chỉ có toolsets: web, file, vision, skills, memory, session_search (+ no_mcp). Không terminal/AutoCAD.
+- Bài mới: thêm `<script src="../assets/ask-teacher.js" data-lesson-file="lessons/000N-....html"></script>` ngay sau widgets.js.
+
+## Câu hỏi từ khung chat
