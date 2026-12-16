@@ -14,6 +14,7 @@
 - Learner re-studied 0001 and did not retain it well → every lesson opens with a 3–4 question retrieval warm-up on earlier lessons (spacing).
 - Lesson 0002 built 2026-12-15 with a self-drawn sample plan (sizes illustrative). Real-world task asks her to send lintel-schedule column names from an old ISD/COVEIL set — reuse in 0004/0005. Await warm-up/drill/quiz scores before writing a record.
 - 2026-12-16: 0002 finished, warm-up 4/4 (0001 retained) → record 0002. Drill A / Quiz B scores still to ask next session.
+- 2026-12-16: real-world task of 0002 done — learner sent ISD set 25033 (PDF kept in gitignored `private/`, notes in `private/isd-25033-schedule-notes.md`). ISD puts timber lintels as a LINTELS group inside MARK|SIZE|REMARKS member schedules, jamb studs as general note 4 (DS U.N.O.), brick lintels in a span table. Build 0003+ on this real format; never publish client drawings (repo is public).
 - widgets.js: labelDrill/orderDrill now take optional opts {placeholder, okMsg, prompt} (backward compatible).
 
 ## Publishing
