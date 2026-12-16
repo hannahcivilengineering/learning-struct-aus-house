@@ -1,7 +1,9 @@
 /* Reusable lesson widgets — STRUCT AU course.
    Teach.quiz(el, questions)        questions: [{q, options:[...], answer:index, why}]
-   Teach.labelDrill(el, items)      items: [{n, answer, options?}] -> dropdown per numbered marker
-   Teach.orderDrill(el, steps)      steps: correct order array; user clicks to rebuild order
+   Teach.labelDrill(el, items, opts?)  items: [{n, answer, options?}] -> dropdown per numbered marker
+                                       opts: {placeholder, okMsg}
+   Teach.orderDrill(el, steps, opts?)  steps: correct order array; user clicks to rebuild order
+                                       opts: {okMsg, prompt}
 */
 (function(){
   const $ = (tag, attrs={}, html='') => { const e=document.createElement(tag);
@@ -34,12 +36,12 @@
     el.appendChild(score);
   }
 
-  function labelDrill(el, items){
+  function labelDrill(el, items, opts={}){
     el = resolve(el);
     const all = shuffle(items.map(i => i.answer));
     const rows = items.map(item => {
       const row = $('div',{class:'drill-row'}); row.appendChild($('span',{class:'num'}, String(item.n)));
-      const sel = $('select'); sel.appendChild($('option',{value:''},'— chọn tên —'));
+      const sel = $('select'); sel.appendChild($('option',{value:''}, opts.placeholder || '— chọn tên —'));
       (item.options || all).forEach(o => sel.appendChild($('option',{value:o}, o)));
       row.appendChild(sel); const mark=$('span',{class:'fb'}); row.appendChild(mark); el.appendChild(row);
       return {row, sel, mark, item};
@@ -48,12 +50,12 @@
     const check = $('button',{},'Kiểm tra'); const show = $('button',{class:'ghost'},'Xem đáp án');
     check.onclick = () => { let ok=0; rows.forEach(r => { const good = r.sel.value===r.item.answer;
         r.row.className='drill-row '+(good?'ok':'bad'); r.mark.textContent = good?'✓':'✗'; r.mark.className='fb '+(good?'ok':'bad'); if(good) ok++; });
-      res.textContent = ok+' / '+rows.length+' đúng' + (ok===rows.length?' — bạn đã gọi đúng tên mọi cấu kiện.':' — sửa các ô đỏ rồi kiểm tra lại.'); };
+      res.textContent = ok+' / '+rows.length+' đúng' + (ok===rows.length?(opts.okMsg||' — bạn đã gọi đúng tên mọi cấu kiện.'):' — sửa các ô đỏ rồi kiểm tra lại.'); };
     show.onclick = () => rows.forEach(r => { r.mark.textContent = '→ '+r.item.answer; r.mark.className='fb'; });
     el.appendChild(check); el.appendChild(show); el.appendChild(res);
   }
 
-  function orderDrill(el, steps){
+  function orderDrill(el, steps, opts={}){
     el = resolve(el); let seq=[];
     const pool = $('div',{class:'order-pool'}); const out = $('div',{class:'order-seq'}); const res=$('div',{class:'score'});
     const render = () => {
@@ -64,10 +66,10 @@
     const shuffled = shuffle(steps);
     const check = $('button',{},'Kiểm tra'); const undo=$('button',{class:'ghost'},'Bỏ bước cuối'); const reset=$('button',{class:'ghost'},'Làm lại');
     check.onclick = () => { let ok=0; out.querySelectorAll('.chip').forEach((c,i)=>{ const good = seq[i]===steps[i]; c.classList.add(good?'ok':'bad'); if(good) ok++; });
-      res.textContent = seq.length<steps.length ? 'Chưa xếp hết các bước.' : (ok===steps.length ? 'Chuẩn! Đây là load path từ mái xuống móng.' : ok+' / '+steps.length+' đúng vị trí — các ô đỏ nằm sai chỗ.'); };
+      res.textContent = seq.length<steps.length ? 'Chưa xếp hết các bước.' : (ok===steps.length ? (opts.okMsg || 'Chuẩn! Đây là load path từ mái xuống móng.') : ok+' / '+steps.length+' đúng vị trí — các ô đỏ nằm sai chỗ.'); };
     undo.onclick = () => { seq.pop(); render(); res.textContent=''; };
     reset.onclick = () => { seq=[]; render(); res.textContent=''; };
-    el.appendChild($('div',{class:'fb'},'Bấm theo thứ tự (từ trên xuống):')); el.appendChild(pool);
+    el.appendChild($('div',{class:'fb'}, opts.prompt || 'Bấm theo thứ tự (từ trên xuống):')); el.appendChild(pool);
     el.appendChild($('div',{class:'fb'},'Thứ tự của bạn:')); el.appendChild(out);
     el.appendChild(check); el.appendChild(undo); el.appendChild(reset); el.appendChild(res);
     render();

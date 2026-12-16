@@ -26,6 +26,9 @@
 <tr><td><b>Lintel</b> (head)</td><td>Dầm đầu cửa</td><td>Đỡ tải trên lỗ mở, đưa về jamb studs.</td><td>0001</td></tr>
 <tr><td><b>Sill trimmer</b></td><td>Thanh bậu cửa sổ</td><td>Ngang dưới lỗ cửa sổ.</td><td>0001</td></tr>
 <tr><td><b>Brace</b></td><td>Giằng chéo / tấm chống xô</td><td>Strap brace hoặc tấm ply; chống tải ngang (gió).</td><td>0001</td></tr>
+<tr><td><b>Loadbearing wall</b></td><td>Tường chịu lực</td><td>Đỡ tải mái hoặc sàn (hoặc cả hai). Lintel tra theo tải mái/sàn.</td><td><a href="../lessons/0002-reading-wall-framing-plan-lintel-schedule.html">0002</a></td></tr>
+<tr><td><b>Non-loadbearing wall</b></td><td>Tường không chịu lực</td><td>Không đỡ mái/sàn; vẫn có thể đỡ trần và làm bracing wall.</td><td>0002</td></tr>
+<tr><td><b>Studs under GT</b></td><td>Cụm stud dưới girder truss</td><td>Stud đỡ tải tập trung, vd “3/90x45 STUDS UNDER GT”; size tra bảng riêng.</td><td>0002</td></tr>
 </table>
 
 <h2>Floor &amp; roof</h2>
@@ -37,6 +40,7 @@
 <tr><td><b>Floor joist</b></td><td>Dầm phụ sàn</td><td>Đặt vuông góc lên bearer, thường @450 crs.</td><td>0001</td></tr>
 <tr><td><b>Truss</b></td><td>Vì kèo (đúc sẵn)</td><td>Khung mái tiền chế, nối bằng nail plate, đặt lên top plate.</td><td>0001</td></tr>
 <tr><td><b>Rafter</b></td><td>Cầu phong / kèo đơn</td><td>Thanh mái dốc khi không dùng truss.</td><td>0001</td></tr>
+<tr><td><b>Girder truss</b> (GT)</td><td>Vì kèo chính</td><td>Truss gánh các truss khác; hai đầu tạo point load xuống tường/lintel.</td><td><a href="../lessons/0002-reading-wall-framing-plan-lintel-schedule.html">0002</a></td></tr>
 </table>
 
 <h2>Khái niệm</h2>
@@ -48,13 +52,20 @@
 <tr><td><b>140x45</b></td><td>Depth x breadth — depth (phương tải đứng) ghi trước. “2/140x45” = 2 thanh ghép.</td><td>0001</td></tr>
 <tr><td><b>crs</b></td><td>Centres — khoảng cách tâm-tâm (vd stud @450 crs).</td><td>0001</td></tr>
 <tr><td><b>MGP10 / MGP12</b></td><td>Cấp gỗ thông machine-graded (stress grade) dùng làm khung.</td><td>0001</td></tr>
+<tr><td><b>Framing plan</b></td><td>Mặt bằng khung: loại tường, opening tags, GT/point loads, notes; đi kèm lintel schedule.</td><td><a href="../lessons/0002-reading-wall-framing-plan-lintel-schedule.html">0002</a></td></tr>
+<tr><td><b>Opening tag</b> (L1, L2…)</td><td>Mã lintel trên plan; tra thông số trong lintel schedule (giống “PIT 3” → pit schedule).</td><td>0002</td></tr>
+<tr><td><b>Lintel schedule</b></td><td>Bảng: tag, opening width, lintel size, jamb studs, notes.</td><td>0002</td></tr>
+<tr><td><b>Point load</b> (concentrated load)</td><td>Tải tập trung, vd từ đầu girder truss. 1/3 giữa nhịp lintel → cả hai jamb tăng một nửa; 1/3 sát một jamb → jamb đó tăng đủ.</td><td>0002</td></tr>
+<tr><td><b>LVL</b></td><td>Laminated veneer lumber — gỗ ép lớp kỹ thuật; dày 35/45/63/75, sâu 90–450; dùng span table của đúng nhà sản xuất.</td><td>0002</td></tr>
+<tr><td><b>2/190x45</b></td><td>2 thanh 190x45 ghép (nail-laminated).</td><td>0002</td></tr>
+<tr><td><b>U.N.O.</b></td><td>Unless noted otherwise — size mặc định trừ chỗ plan/schedule ghi khác.</td><td>0002</td></tr>
 </table>
 
 <h2>Load path — mẫu nhớ</h2>
 <div class="flow"><span>Roof</span><i>→</i><span>Truss</span><i>→</i><span>Top plate</span><i>→</i><span>Lintel</span><i>→</i><span>Jamb stud</span><i>→</i><span>Bottom plate</span><i>→</i><span>Joist</span><i>→</i><span>Bearer</span><i>→</i><span>Stump</span><i>→</i><span>Footing</span></div>
 <p class="meta">Slab-on-ground: … Bottom plate → Slab / Footing.</p>
 
-<footer class="lesson">Nguồn: <a href="https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide">WoodSolutions</a>, <a href="https://www.yourhome.gov.au/materials/lightweight-framing">YourHome</a>, <a href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_2_Terms_and_Definitions_2010.pdf">AS 1684 Annotated §2</a>.</footer>
+<footer class="lesson">Nguồn: <a href="https://www.woodsolutions.com.au/timber-wiki/lightweight-timber-framing-guide">WoodSolutions</a>, <a href="https://www.yourhome.gov.au/materials/lightweight-framing">YourHome</a>, <a href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_2_Terms_and_Definitions_2010.pdf">AS 1684 Annotated §2</a>, <a href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">§6</a>, <a href="https://www.cbos.tas.gov.au/?external-uuid=6cebe655-acb6-4781-92b1-55065b65f85a">CBOS example set</a>.</footer>
 </main>
 </body>
 </html>

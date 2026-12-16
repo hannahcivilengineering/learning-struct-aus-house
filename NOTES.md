@@ -11,6 +11,9 @@
 ## Working notes
 - Workspace created 2026-12-12. Mission interview done (goal: take struct drafting jobs from ISD/COVEIL; first topic timber framing; 30 min/session; 2 weeks).
 - Lesson 0001 = member names + load path. Not yet verified learner completed it — ask for drill/quiz scores before writing a learning record.
+- Learner re-studied 0001 and did not retain it well → every lesson opens with a 3–4 question retrieval warm-up on earlier lessons (spacing).
+- Lesson 0002 built 2026-12-15 with a self-drawn sample plan (sizes illustrative). Real-world task asks her to send lintel-schedule column names from an old ISD/COVEIL set — reuse in 0004/0005. Await warm-up/drill/quiz scores before writing a record.
+- widgets.js: labelDrill/orderDrill now take optional opts {placeholder, okMsg, prompt} (backward compatible).
 
 ## Publishing
 - Public repo hannahcivilengineering/learning-struct-aus-house, GitHub Pages from main / root: https://hannahcivilengineering.github.io/learning-struct-aus-house/
@@ -19,7 +22,7 @@
 
 ## Draft 2-week path (adjust from learning records)
 1. 0001 Wall frame members + load path ✅ built
-2. 0002 Reading a wall framing plan + lintel schedule (use a real ISD/COVEIL struct set if learner supplies one)
+2. 0002 Reading a wall framing plan + lintel schedule ✅ built
 3. 0003 Floor framing: bearer/joist layout, spans, FLW
 4. 0004 Roof trusses: truss layout, girder truss, point loads → jamb studs
 5. 0005 Lintels & RLW (roof load width) — reading span tables (read only)

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0002 — Đọc wall framing plan &amp; lintel schedule</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/widgets.js"></script>
+</head>
+<body>
+<main>
+<header class="lesson">
+  <div class="kicker">Bài 0002 · Wall framing · AS 1684</div>
+  <h1>Đọc wall framing plan &amp; lintel schedule</h1>
+  <p class="subtitle">Thấy chữ “L3” trên plan, bạn tra ra ngay: lintel size gì, mấy jamb stud, có girder truss đè lên không.</p>
+  <div class="meta">⏱ ~30 phút · Mục tiêu: đọc một wall framing plan nhà 1 tầng (VIC) theo 7 bước, và nối mọi opening tag với đúng dòng trong lintel schedule.</div>
+</header>
+
+<div class="callout win"><b>Kết quả của bài</b><br>
+Cuối bài, nhìn framing plan mẫu (Hình 1) bạn trả lời đúng: tường nào loadbearing, mỗi lỗ mở dùng lintel gì, jamb stud bao nhiêu, và chỗ nào có point load từ girder truss. Đây là kỹ năng cần có trước khi vẽ lại markup của engineer ISD/COVEIL.</div>
+
+<h2>0. Khởi động: nhớ lại bài 0001 (3 phút)</h2>
+<p class="no-print"><i>Đừng mở lại bài 0001. Cố nhớ trước — kể cả khi đoán sai, việc cố nhớ chính là thứ giúp bạn nhớ lâu. Sai câu nào thì xem lại phần đó trong <a href="0001-timber-frame-members-load-path.html">bài 0001</a> sau khi làm xong.</i></p>
+<div class="widget">
+  <h3>Warm-up: 4 câu nhớ lại</h3>
+  <div id="warmup"></div>
+</div>
+
+<h2>1. Framing plan là gì, trên đó có gì?</h2>
+<p><b>Wall framing plan</b> là mặt bằng nhìn từ trên xuống, cho biết khung tường gỗ được dựng thế nào: tường nào chịu tải, lỗ mở nào cần lintel gì, chỗ nào có tải tập trung. Trong bộ bản vẽ mẫu của cơ quan quản lý xây dựng Tasmania (CBOS), framing plan đi kèm một <b>Lintel Schedule</b> (L1–L4) và một khối <b>Wall Framing notes</b> (stud, plate, nogging).<a class="cite" href="https://www.cbos.tas.gov.au/?external-uuid=6cebe655-acb6-4781-92b1-55065b65f85a">[3]</a> Checklist hồ sơ nhà ở của Design Matters liệt kê các mục framing plan phải có: lintel schedule, vị trí girder truss, lintel dưới girder truss, và <i>“all beams cross referenced (plans to schedule)”</i>.<a class="cite" href="https://www.designmatters.org.au/common/Uploaded%20files/PracticeNotes/Group1/TN001%20DomesticChecklist_May2019Bz.pdf">[4]</a></p>
+
+<table>
+<tr><th>Thứ bạn sẽ thấy</th><th>Trông như thế nào</th><th>Học kỹ ở</th></tr>
+<tr><td><b>Loại tường</b></td><td>Nét đậm / hatch / chữ “LOADBEARING” — tuỳ legend của từng văn phòng</td><td>Bài này</td></tr>
+<tr><td><b>Opening tags</b></td><td>L1, L2… cạnh mỗi lỗ mở → tra trong <b>lintel schedule</b></td><td>Bài này</td></tr>
+<tr><td><b>Girder truss / point load</b></td><td>Nét đứt “GT”, ký hiệu tải tập trung ở hai đầu</td><td>Bài này + 0004</td></tr>
+<tr><td><b>Wall framing notes</b></td><td>“STUDS 90x45 MGP10 @450 CRS U.N.O.”, top/bottom plate</td><td>Bài này</td></tr>
+<tr><td><b>Bracing / tie-down</b></td><td>Tag trên đoạn tường, vd <span class="term">H(b) 1200</span> = tấm ply bracing dài 1.2 m trong bộ mẫu CBOS<a class="cite" href="https://www.cbos.tas.gov.au/?external-uuid=6cebe655-acb6-4781-92b1-55065b65f85a">[3]</a></td><td>Bài 0006</td></tr>
+</table>
+
+<div class="callout"><b>Giống pit schedule</b><br>
+Bạn đã quen: trên stormwater plan chỉ ghi “PIT 3”, còn kích thước, IL, cover nằm trong <b>pit schedule</b>. Framing plan làm y hệt: trên plan chỉ ghi tag “L3”, còn size và jamb studs nằm trong <b>lintel schedule</b>. Kỹ năng chính của bài này là <b>cross-reference</b> giữa plan và bảng.</div>
+
+<h2>2. Loadbearing hay non-loadbearing?</h2>
+<table>
+<tr><th>Loại</th><th>Định nghĩa (AS 1684)</th><th>Ý nghĩa khi đọc plan</th></tr>
+<tr><td><b>Loadbearing wall</b></td><td>Tường đỡ tải <b>mái</b> hoặc <b>sàn</b>, hoặc cả hai.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_2_Terms_and_Definitions_2010.pdf">[1]</a></td><td>Lintel trong tường này phải tra span table theo tải mái/sàn — size thường lớn.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[2]</a></td></tr>
+<tr><td><b>Non-loadbearing wall</b></td><td>Tường trong <b>không</b> đỡ mái hay sàn, nhưng <b>vẫn có thể</b> đỡ tải trần (ceiling) và làm bracing wall.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_2_Terms_and_Definitions_2010.pdf">[1]</a></td><td>Lintel nhỏ hơn. Nhưng nếu tường có stud đỡ tải tập trung (vd hanging beam) thì các stud đó vẫn phải thiết kế riêng.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_2_Terms_and_Definitions_2010.pdf">[1]</a></td></tr>
+</table>
+<p>Với mái truss, tường nào đỡ truss phụ thuộc vào <b>truss layout</b> — checklist Design Matters ghi rõ “check truss layout for load bearing walls”.<a class="cite" href="https://www.designmatters.org.au/common/Uploaded%20files/PracticeNotes/Group1/TN001%20DomesticChecklist_May2019Bz.pdf">[4]</a> Bộ mẫu CBOS còn ghi: <i>“Truss layout is shown indicative only. Truss manufacturer's layout takes precedence”</i> và <i>“Truss manufacturer to confirm lintels”</i>.<a class="cite" href="https://www.cbos.tas.gov.au/?external-uuid=6cebe655-acb6-4781-92b1-55065b65f85a">[3]</a></p>
+<p class="meta">Không có ký hiệu chuẩn chung cho “loadbearing” trên plan: luôn đọc <b>legend</b> của sheet trước. Mỗi văn phòng engineer (ISD, COVEIL…) có quy ước riêng.</p>
+
+<h2>3. Framing plan mẫu + lintel schedule mẫu</h2>
+<div class="callout"><b>⚠ Số liệu minh hoạ</b><br>
+Plan và bảng dưới đây do thầy <b>tự vẽ để luyện đọc</b>. Mọi size trong đó là <b>ví dụ, KHÔNG phải giá trị thiết kế</b>. Cách tra size từ span tables (theo span, RLW, wind class) học ở bài 0005; trên job thật, size do engineer quyết định.</div>
+
+<figure>
+<svg viewBox="0 0 820 560" role="img" aria-label="Sample single-storey wall framing plan with openings L1 to L4 and a girder truss">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#d8d3c2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#5a5a55" stroke-width="2"/>
+    </pattern>
+    <style>
+      .lb{fill:url(#hatch);stroke:#333;stroke-width:1}
+      .nlb{fill:#fff;stroke:#333;stroke-width:1}
+      .gap{fill:#fffff8;stroke:none}
+      .win{stroke:#4a7da3;stroke-width:1.2;fill:none}
+      .tag rect{fill:#fff;stroke:#a3342b;stroke-width:1.6}
+      .tag text{fill:#a3342b;font:700 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+      .ld{stroke:#a3342b;stroke-width:1.1;fill:none}
+      .gt{stroke:#1d1d1b;stroke-width:2.4;stroke-dasharray:10 5}
+      .pl{fill:#a3342b}
+      .txt{font:11px system-ui,sans-serif;fill:#1d1d1b}
+      .sm{font:10px system-ui,sans-serif;fill:#6b6b66}
+      .room{font:12px system-ui,sans-serif;fill:#9a978a;letter-spacing:.1em;text-anchor:middle}
+      .dim{stroke:#6b6b66;stroke-width:.8}
+      .box{fill:#fff;stroke:#d9d6c8}
+      .hd{font:700 11px system-ui,sans-serif;fill:#1d1d1b;letter-spacing:.05em}
+    </style>
+  </defs>
+
+  <!-- overall dimensions -->
+  <line class="dim" x1="80" y1="24" x2="680" y2="24"/><line class="dim" x1="80" y1="18" x2="80" y2="30"/><line class="dim" x1="680" y1="18" x2="680" y2="30"/>
+  <text class="sm" x="380" y="18" text-anchor="middle">9000</text>
+  <line class="dim" x1="770" y1="90" x2="770" y2="390"/><line class="dim" x1="764" y1="90" x2="776" y2="90"/><line class="dim" x1="764" y1="390" x2="776" y2="390"/>
+  <text class="sm" x="786" y="240" text-anchor="middle" transform="rotate(90 786 240)">4500</text>
+
+  <!-- north arrow -->
+  <g transform="translate(740 40)"><polygon points="0,-16 7,6 0,1 -7,6" fill="#1d1d1b"/><text class="txt" x="0" y="20" text-anchor="middle" font-weight="700">N</text></g>
+
+  <!-- external loadbearing walls -->
+  <rect class="lb" x="80" y="90" width="600" height="8"/>
+  <rect class="lb" x="80" y="382" width="600" height="8"/>
+  <rect class="lb" x="80" y="90" width="8" height="300"/>
+  <rect class="lb" x="672" y="90" width="8" height="300"/>
+  <!-- internal non-loadbearing wall -->
+  <rect class="nlb" x="476" y="98" width="8" height="284"/>
+
+  <!-- L1 window, north wall 1800 -->
+  <rect class="gap" x="120" y="89" width="120" height="10"/>
+  <line class="win" x1="120" y1="90" x2="120" y2="98"/><line class="win" x1="240" y1="90" x2="240" y2="98"/>
+  <line class="win" x1="120" y1="93" x2="240" y2="93"/><line class="win" x1="120" y1="95.5" x2="240" y2="95.5"/>
+  <!-- L2 window, east wall 1200 -->
+  <rect class="gap" x="671" y="200" width="10" height="80"/>
+  <line class="win" x1="672" y1="200" x2="680" y2="200"/><line class="win" x1="672" y1="280" x2="680" y2="280"/>
+  <line class="win" x1="675" y1="200" x2="675" y2="280"/><line class="win" x1="677.5" y1="200" x2="677.5" y2="280"/>
+  <!-- L3 sliding door, south wall 3000 -->
+  <rect class="gap" x="200" y="381" width="200" height="10"/>
+  <line class="win" x1="200" y1="382" x2="200" y2="390"/><line class="win" x1="400" y1="382" x2="400" y2="390"/>
+  <line class="win" x1="200" y1="384" x2="310" y2="384"/><line class="win" x1="290" y1="388" x2="400" y2="388"/>
+  <!-- L4 internal door 820 -->
+  <rect class="gap" x="475" y="300" width="10" height="55"/>
+  <line x1="484" y1="300" x2="539" y2="300" stroke="#333" stroke-width="1.2"/>
+  <path d="M539 300 A55 55 0 0 1 484 355" fill="none" stroke="#9a978a" stroke-width=".8" stroke-dasharray="3 2"/>
+
+  <!-- room names -->
+  <text class="room" x="190" y="250">LIVING</text>
+  <text class="room" x="590" y="180">BED 1</text>
+
+  <!-- girder truss + point loads -->
+  <line class="gt" x1="300" y1="114" x2="300" y2="366"/>
+  <polygon class="pl" points="292,114 308,114 300,100"/>
+  <polygon class="pl" points="292,366 308,366 300,380"/>
+  <text class="txt" x="310" y="215" font-weight="700">GT</text>
+  <text class="sm" x="310" y="229">girder truss</text>
+
+  <!-- tags + leaders -->
+  <line class="ld" x1="180" y1="66" x2="180" y2="90"/>
+  <g class="tag"><rect x="163" y="46" width="34" height="20" rx="3"/><text x="180" y="56">L1</text></g>
+  <line class="ld" x1="708" y1="240" x2="681" y2="240"/>
+  <g class="tag"><rect x="708" y="230" width="34" height="20" rx="3"/><text x="725" y="240">L2</text></g>
+  <line class="ld" x1="250" y1="410" x2="250" y2="390"/>
+  <g class="tag"><rect x="233" y="410" width="34" height="20" rx="3"/><text x="250" y="420">L3</text></g>
+  <line class="ld" x1="440" y1="327" x2="475" y2="327"/>
+  <g class="tag"><rect x="406" y="317" width="34" height="20" rx="3"/><text x="423" y="327">L4</text></g>
+
+  <!-- stud callout under GT (north end) -->
+  <line class="ld" x1="334" y1="62" x2="302" y2="89"/>
+  <text class="txt" x="338" y="60">3/90x45 STUDS UNDER GT</text>
+
+  <!-- bracing tag (later lesson) -->
+  <line class="ld" x1="62" y1="300" x2="80" y2="300"/>
+  <text class="sm" x="58" y="296" text-anchor="end">BR1</text>
+  <text class="sm" x="58" y="308" text-anchor="end">(0006)</text>
+
+  <!-- notes box -->
+  <rect class="box" x="20" y="452" width="440" height="100"/>
+  <text class="hd" x="32" y="470">WALL FRAMING NOTES (ví dụ)</text>
+  <text class="txt" x="32" y="488">1. STUDS 90x45 MGP10 @450 CRS U.N.O.</text>
+  <text class="txt" x="32" y="503">2. TOP PLATE 2/90x45 MGP10 · BOTTOM PLATE 90x45 MGP10</text>
+  <text class="txt" x="32" y="518">3. LINTELS &amp; JAMB STUDS AS PER LINTEL SCHEDULE</text>
+  <text class="txt" x="32" y="533">4. TRUSS LAYOUT BY MANUFACTURER · GT = GIRDER TRUSS</text>
+
+  <!-- legend box -->
+  <rect class="box" x="478" y="452" width="322" height="100"/>
+  <text class="hd" x="490" y="470">LEGEND</text>
+  <rect class="lb" x="490" y="480" width="34" height="8"/><text class="txt" x="532" y="488">Loadbearing wall</text>
+  <rect class="nlb" x="490" y="498" width="34" height="8"/><text class="txt" x="532" y="506">Non-loadbearing wall</text>
+  <g class="tag"><rect x="490" y="514" width="34" height="18" rx="3"/><text x="507" y="523" style="font-size:11px">L#</text></g><text class="txt" x="532" y="527">Lintel tag → schedule</text>
+  <line class="gt" x1="660" y1="484" x2="690" y2="484" style="stroke-width:2"/><text class="txt" x="698" y="488">Girder truss</text>
+  <polygon class="pl" points="667,512 683,512 675,498"/><text class="txt" x="698" y="508">Point load</text>
+</svg>
+<figcaption>Hình 1 — Wall framing plan mẫu, nhà 1 tầng slab-on-ground (thầy tự vẽ, không theo tỉ lệ, size minh hoạ). Bố cục notes + schedule dựa theo bộ mẫu CBOS.<a class="cite" href="https://www.cbos.tas.gov.au/?external-uuid=6cebe655-acb6-4781-92b1-55065b65f85a">[3]</a></figcaption>
+</figure>
+
+<h3>Lintel schedule mẫu (đi kèm Hình 1)</h3>
+<table>
+<tr><th>Tag</th><th>Opening</th><th>Lintel</th><th>Jamb studs (mỗi bên)</th><th>Notes</th></tr>
+<tr><td><b>L1</b></td><td>W01 — 1800</td><td>2/190x45 MGP10</td><td>2/90x45 MGP10</td><td>—</td></tr>
+<tr><td><b>L2</b></td><td>W02 — 1200</td><td>2/140x45 MGP10</td><td>2/90x45 MGP10</td><td>—</td></tr>
+<tr><td><b>L3</b></td><td>D01 — 3000 (sliding)</td><td>LVL 300x63</td><td>3/90x45 MGP10</td><td>GT ABOVE — POINT LOAD</td></tr>
+<tr><td><b>L4</b></td><td>D02 — 820 (int. door)</td><td>90x45 MGP10</td><td>1/90x45 (common)</td><td>NON-LOADBEARING WALL</td></tr>
+</table>
+<p class="meta">Cột hay gặp trong lintel schedule thật: tag/mark, opening width, size, số jamb/king/jack studs, ghi chú. Bộ mẫu CBOS chỉ ghi “L1 90 x 45 F17 … L4 240 x 45 F17” (gỗ hardwood F17).<a class="cite" href="https://www.cbos.tas.gov.au/?external-uuid=6cebe655-acb6-4781-92b1-55065b65f85a">[3]</a> Văn phòng khác có thể thêm cột — đọc header trước.</p>
+
+<h3>Cách đọc một dòng</h3>
+<table>
+<tr><th>Ghi</th><th>Đọc là</th></tr>
+<tr><td><span class="term">2/190x45 MGP10</span></td><td>2 thanh 190 (depth) x 45 ghép (nail-laminated), gỗ thông MGP10. Depth ghi trước — như bài 0001.</td></tr>
+<tr><td><span class="term">LVL 300x63</span></td><td>1 thanh <b>LVL</b> (laminated veneer lumber) cao 300, dày 63. LVL bán sẵn các độ dày 35/45/63/75 mm, depth 90–450 mm (vd Wesbeam e-beam); span table của nhà sản xuất chỉ dùng cho đúng sản phẩm đó.<a class="cite" href="https://public.bowens.com.au/product-info-files/L/LVLE13240045_CBE7130E197E0CC9096D5F78B01A13F1B29C3DC7_SPAN-TABLE.PDF">[5]</a></td></tr>
+<tr><td><span class="term">3/90x45</span> jamb</td><td>3 stud 90x45 ghép ở <b>mỗi bên</b> lỗ mở.</td></tr>
+<tr><td><span class="term">1/90x45 (common)</span></td><td>Cửa đi rộng tới 900: jamb stud có thể bằng size common stud, nếu có jamb lining và stud đó không đỡ tải tập trung.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[2]</a></td></tr>
+<tr><td>Opening width</td><td>Kích thước danh nghĩa. Lỗ thực tế có thể rộng hơn tới 70 mm (chừa jamb lining) mà vẫn dùng cùng dòng span table.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[2]</a></td></tr>
+</table>
+
+<h2>4. Girder truss &amp; point load — chỗ dễ sai nhất</h2>
+<p><b>Girder truss</b> là truss gánh thêm các truss khác, nên hai đầu của nó dồn một <b>tải tập trung</b> (point load / concentrated load) xuống tường. AS 1684 coi girder truss cùng loại với strutting beam, roof strut, hanging beam: stud đỡ các tải này phải tra bảng riêng.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[2]</a> Trong Hình 1:</p>
+<ul>
+  <li><b>Đầu Bắc</b> rơi vào tường đặc → ghi chú <span class="term">3/90x45 STUDS UNDER GT</span>: cụm stud riêng đỡ point load.</li>
+  <li><b>Đầu Nam</b> rơi giữa lỗ mở L3 → lintel L3 phải lớn hơn (dùng span table cho lintel đỡ tải mái tập trung), và jamb studs phải tăng.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[2]</a></li>
+</ul>
+<table>
+<tr><th>Point load nằm ở đâu trên nhịp lintel</th><th>Jamb studs (theo WoodSolutions, AS 1684 §6)</th></tr>
+<tr><td><b>1/3 giữa</b> nhịp</td><td><b>Cả hai bên</b> tăng thêm <b>một nửa</b> số stud cần cho point load (vd cần 2/70x35 → mỗi bên thêm 1/70x35).<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[2]</a></td></tr>
+<tr><td><b>1/3 sát một jamb</b></td><td><b>Bên gần đó</b> tăng <b>đủ</b> số stud cần cho point load.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[2]</a></td></tr>
+</table>
+<p class="meta">Bạn không tính những số này — engineer làm. Việc của drafter: thấy GT trên plan thì <b>kiểm tra</b> lintel và studs dưới hai đầu GT đã được ghi chưa (đúng mục “Check lintels under girder trusses” trong checklist Design Matters).<a class="cite" href="https://www.designmatters.org.au/common/Uploaded%20files/PracticeNotes/Group1/TN001%20DomesticChecklist_May2019Bz.pdf">[4]</a> Ký hiệu GT/point load khác nhau giữa các văn phòng — xem legend.</p>
+
+<h2>5. Stud &amp; top plate notes — đọc “mặc định” trước, “ngoại lệ” sau</h2>
+<p>Khối <b>Wall Framing notes</b> cho size mặc định của cả nhà. Bộ mẫu CBOS ghi kiểu: <i>common studs 90x45 @450 crs; noggings 90x35; top &amp; bottom plates 90x45</i>.<a class="cite" href="https://www.cbos.tas.gov.au/?external-uuid=6cebe655-acb6-4781-92b1-55065b65f85a">[3]</a> Chữ <span class="term">U.N.O.</span> (unless noted otherwise) nghĩa là: dùng size này <b>trừ chỗ plan/schedule ghi khác</b> — jamb studs ở L3 và studs dưới GT là “ghi khác”.</p>
+<ul>
+  <li><b>Top plate</b>: phải có top plate phía trên lintel; mối nối của hai lớp plate (double top plate) cách nhau tối thiểu 1200 mm.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[2]</a></li>
+  <li><b>Bottom plate</b> (trên sàn gỗ) dưới jamb studs của lỗ mở &gt;1200 mm, hoặc dưới stud đỡ tải tập trung, phải được làm cứng (stiffened) bằng solid blocking.<a class="cite" href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">[2]</a></li>
+  <li><b>Bracing &amp; tie-down</b> (vd tag BR1 trong Hình 1): chỉ cần nhận ra là có — học ở bài 0006.</li>
+</ul>
+
+<h2>6. Quy trình 7 bước đọc một wall framing plan</h2>
+<p>Đi từ <b>chung → riêng</b>, từ <b>mặc định → ngoại lệ</b>:</p>
+<div class="flow"><span>1. Title block &amp; general notes</span><i>→</i><span>2. Legend</span><i>→</i><span>3. Wall framing notes (U.N.O.)</span><i>→</i><span>4. Loadbearing walls</span><i>→</i><span>5. Opening tags</span><i>→</i><span>6. Lintel schedule</span><i>→</i><span>7. GT / point loads</span></div>
+<p class="meta">Bước 1 cho biết tên plan, tỉ lệ, wind class (vd N2/N3) — các thông số mà engineer dùng để tra bảng.<a class="cite" href="https://www.cbos.tas.gov.au/?external-uuid=6cebe655-acb6-4781-92b1-55065b65f85a">[3]</a></p>
+
+<h2>7. Luyện tập</h2>
+<p class="no-print"><i>Chỉ dùng Hình 1 và lintel schedule mẫu. Với phần C, cuộn lên để che sơ đồ 7 bước rồi mới làm.</i></p>
+
+<div class="widget">
+  <h3>A. Plan → schedule: tra cho đúng</h3>
+  <ol>
+    <li>Cửa sổ trên tường <b>Bắc</b> mang tag nào?</li>
+    <li>Cửa sổ trên tường <b>Đông</b> dùng lintel size gì?</li>
+    <li>Lỗ mở nào có girder truss đè lên?</li>
+    <li>Jamb studs mỗi bên của lỗ mở đó?</li>
+    <li>Cửa đi D02 (tag L4) nằm trên loại tường nào?</li>
+    <li>Stud thường (không ở lỗ mở, không dưới GT) dùng gì?</li>
+  </ol>
+  <div id="match"></div>
+</div>
+
+<div class="widget">
+  <h3>B. Quiz nhanh</h3>
+  <div id="quiz"></div>
+</div>
+
+<div class="widget">
+  <h3>C. Xếp đúng 7 bước đọc framing plan</h3>
+  <div id="order"></div>
+</div>
+
+<h2>8. Bài tập ngoài đời (10 phút, tuỳ chọn)</h2>
+<p>Mở một bộ struct cũ của ISD hoặc COVEIL trong folder job (file của bạn, <b>đừng</b> đưa lên repo public này):</p>
+<ol>
+  <li>Tìm sheet có <span class="term">LINTEL SCHEDULE</span> (hoặc “LINTEL &amp; BEAM SCHEDULE”). Chép lại tên các cột.</li>
+  <li>Chọn 1 tag (vd L2), tìm nó trên wall framing plan. Lỗ mở rộng bao nhiêu? Tường đó loadbearing không — legend ký hiệu thế nào?</li>
+  <li>Có GT nào trên plan không? Nếu có: đầu GT rơi vào lỗ mở hay tường đặc, và ghi chú gì ở đó?</li>
+</ol>
+<p>Gửi cho thầy tên cột + câu trả lời (chụp màn hình được, che địa chỉ). Bài 0004/0005 sẽ dùng chính ví dụ đó.</p>
+
+<h2>Nguồn chính nên đọc</h2>
+<p>⭐ <a href="https://www.cbos.tas.gov.au/?external-uuid=6cebe655-acb6-4781-92b1-55065b65f85a">CBOS Tasmania — Class 1a Two Storey Example (bộ bản vẽ mẫu)</a>: mở sheet <b>A06 Floor Framing &amp; Bracing Plan</b> (~10 phút) — xem lintel schedule, wall framing notes, tag bracing trên một bộ bản vẽ thật. Đối chiếu với checklist mục “FRAMING PLAN” của <a href="https://www.designmatters.org.au/common/Uploaded%20files/PracticeNotes/Group1/TN001%20DomesticChecklist_May2019Bz.pdf">Design Matters TN001</a>.<br>
+Đọc sâu (khi rảnh): <a href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">WoodSolutions — AS 1684 Annotated, Section 6 Wall Framing</a> (phần jamb studs, lintels).<br>
+Video đã có trong máy: <a href="file:///E:/1%20-%20GOOGLE%20DRIVE/My%20Drive/03%20-%20LEARNING/07%20-%20STRUCTURAL%20DRAFTING%20-%20NATHAN/Trusses%20and%20Timber%20Framing%20Layouts.mp4">Nathan — Trusses and Timber Framing Layouts.mp4</a> <span class="meta">(chỉ mở được trên máy có Google Drive E:)</span>.</p>
+
+<div class="callout"><b>Hỏi thầy</b><br>
+Chỗ nào chưa rõ — hỏi ngay trong chat (vd: “ring beam khác lintel thế nào?”, “sao L3 lại dùng LVL?”, “king stud là gì?”). Gửi điểm warm-up, drill A và quiz B để thầy ghi learning record và chỉnh bài sau.</div>
+
+<h2>Tham khảo</h2>
+<ol style="font-size:.85rem">
+  <li id="r1"><a href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_2_Terms_and_Definitions_2010.pdf">WoodSolutions — AS 1684 Annotated, Section 2 Terms &amp; Definitions (loadbearing / non-loadbearing wall)</a></li>
+  <li id="r2"><a href="https://www.woodsolutions.com.au/system/files/AS1684%20Section_6_Wall_Framing_2010.pdf">WoodSolutions — AS 1684 Annotated, Section 6 Wall Framing (jamb studs, concentrated loads, lintels, plates)</a></li>
+  <li id="r3"><a href="https://www.cbos.tas.gov.au/?external-uuid=6cebe655-acb6-4781-92b1-55065b65f85a">CBOS Tasmania — Schedule 1, Class 1a Two Storey: example of compliant domestic design documentation</a></li>
+  <li id="r4"><a href="https://www.designmatters.org.au/common/Uploaded%20files/PracticeNotes/Group1/TN001%20DomesticChecklist_May2019Bz.pdf">Design Matters National — TN001 Domestic Checklist (2019)</a></li>
+  <li id="r5"><a href="https://public.bowens.com.au/product-info-files/L/LVLE13240045_CBE7130E197E0CC9096D5F78B01A13F1B29C3DC7_SPAN-TABLE.PDF">Wesbeam e-beam LVL span tables (via Bowens)</a></li>
+</ol>
+
+<footer class="lesson">
+  <nav class="lessons">
+    <a href="0001-timber-frame-members-load-path.html">← Bài 0001: Tên cấu kiện &amp; load path</a>
+    <a href="../reference/glossary.html">📖 Glossary</a>
+    <a href="../index.html">Mục lục</a>
+    <span>Bài 0003: Floor framing →</span>
+  </nav>
+</footer>
+</main>
+
+<script>
+Teach.quiz('#warmup', [
+  {q:'Thanh ngang trên đầu stud, chạy suốt tường kể cả qua lỗ mở?',
+   options:['Bottom plate','Sill trimmer','Top plate','Nogging bar'], answer:2,
+   why:'Top plate liên tục cả qua lỗ mở; truss đặt lên nó. (Bottom plate thì bị cắt tại cửa đi.)'},
+  {q:'Stud ở hai bên lỗ mở, đỡ hai đầu lintel?',
+   options:['Jamb stud','Jack stud','Corner stud','Strap brace'], answer:0,
+   why:'Jamb stud nhận tải dồn từ đầu lintel. Jack stud là stud ngắn giữa lintel và top plate / dưới sill.'},
+  {q:'Thanh ngang ngắn giữa các stud, các hàng cách nhau tối đa 1350 mm?',
+   options:['Lintel','Nogging','Trimmer','Bearer'], answer:1,
+   why:'Nogging giữ stud thẳng và làm chỗ bắt tấm ốp; các hàng ≤1350 mm.'},
+  {q:'Load path qua cửa sổ, nhà slab: Truss → Top plate → ? → ? → Bottom plate → Slab',
+   options:['Nogging → Lintel','Jack stud → Nogging','Sill trimmer → Lintel','Lintel → Jamb stud'], answer:3,
+   why:'Lintel gom tải phía trên lỗ mở về hai đầu, rồi jamb studs đưa xuống bottom plate và slab.'}
+]);
+
+Teach.labelDrill('#match', [
+  {n:1, answer:'L1', options:['L1','L2','L3','L4']},
+  {n:2, answer:'2/140x45 MGP10', options:['2/190x45 MGP10','2/140x45 MGP10','LVL 300x63','90x45 MGP10']},
+  {n:3, answer:'L3', options:['L1','L2','L3','L4']},
+  {n:4, answer:'3/90x45 MGP10', options:['1/90x45 (common)','2/90x45 MGP10','3/90x45 MGP10']},
+  {n:5, answer:'Non-loadbearing', options:['Loadbearing','Non-loadbearing']},
+  {n:6, answer:'90x45 MGP10 @450', options:['90x45 MGP10 @450','90x45 MGP10 @600','3/90x45 MGP10','2/90x45 MGP10']}
+], {placeholder:'— chọn —', okMsg:' — bạn đã nối plan ↔ schedule chuẩn.'});
+
+Teach.quiz('#quiz', [
+  {q:'Theo AS 1684, “loadbearing wall” là tường đỡ tải gì?',
+   options:['Chỉ tải trần (ceiling)','Tải mái và/hoặc sàn','Chỉ tải gió ngang','Chỉ tấm ốp (lining)'], answer:1,
+   why:'AS 1684 (Section 2): loadbearing wall supports roof or floor loads, or both. Tường chỉ đỡ trần vẫn có thể là non-loadbearing.'},
+  {q:'Trên plan thấy tag “L3” ở một lỗ mở. Size lintel tra ở đâu?',
+   options:['Lintel schedule','Truss layout','Bracing plan','Footing plan'], answer:0,
+   why:'Tag trên plan chỉ là mã — giống “PIT 3” trên stormwater plan; thông số nằm trong schedule.'},
+  {q:'“2/240x45 MGP10” nghĩa là gì?',
+   options:['1 thanh dài 2.40 m MGP10','2 thanh đặt cách nhau 240','2 thanh 240x45 MGP10 ghép','Nhịp 2.4 m, rộng 45 mm'], answer:2,
+   why:'“2/” = số thanh ghép; 240 = depth (ghi trước), 45 = breadth.'},
+  {q:'Girder truss tạo point load ở 1/3 giữa nhịp lintel. Jamb studs xử lý sao?',
+   options:['Không cần thay đổi gì','Chỉ tăng ở một bên','Bỏ jamb, dùng post','Tăng ở cả hai bên'], answer:3,
+   why:'WoodSolutions §6: tải ở 1/3 giữa → mỗi bên tăng thêm một nửa số stud cần cho point load.'},
+  {q:'Point load nằm trong 1/3 nhịp sát jamb stud bên trái. Bên nào phải tăng?',
+   options:['Cả hai bên như nhau','Bên trái, tăng đủ','Bên phải, tăng đủ','Không bên nào cả'], answer:1,
+   why:'Tải gần jamb nào thì jamb đó gánh gần hết → tăng đủ số stud cần cho point load ở bên đó.'},
+  {q:'Note ghi “STUDS 90x45 MGP10 @450 CRS U.N.O.”. Jamb studs cạnh L3 lấy size ở đâu?',
+   options:['Theo note @450 chung','Theo truss layout','Theo lintel schedule','Theo bracing plan'], answer:2,
+   why:'U.N.O. = unless noted otherwise. Schedule ghi riêng jamb studs cho L3 → đó là “noted otherwise”.'}
+]);
+
+Teach.orderDrill('#order', [
+  'Title block & general notes', 'Legend', 'Wall framing notes (U.N.O.)', 'Loadbearing walls',
+  'Opening tags', 'Lintel schedule', 'GT / point loads'
+], {okMsg:'Chuẩn! Chung → riêng, mặc định → ngoại lệ.', prompt:'Bấm theo thứ tự đọc (bước 1 trước):'});
+</script>
+</body>
+</html>
